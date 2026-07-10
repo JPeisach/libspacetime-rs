@@ -6,6 +6,12 @@ include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 
 #[cfg(test)]
 mod tests {
+    use std::{
+        borrow::BorrowMut,
+        ffi::{CStr, CString},
+        str::FromStr,
+    };
+
     use super::*;
 
     #[test]
@@ -45,6 +51,21 @@ mod tests {
             if epoch != 0 {
                 panic!("Epoch is not 0: {}", epoch);
             }
+
+            // from docs
+            let mut buffer = vec![0i8; 100];
+
+            strfmarstime(
+                buffer.as_mut_ptr(),
+                100,
+                CString::from_str("%Y-%m-%d %H:%M:%S").unwrap().as_ptr(), // Allowing unwrap as it should work
+                &mut mt,
+            );
+
+            assert_eq!(
+                "191-20-26 07:05:57",
+                CStr::from_ptr(buffer.as_ptr()).to_str().unwrap() // Should work - allowing unwrap
+            );
         }
     }
 }
