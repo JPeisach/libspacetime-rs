@@ -6,11 +6,12 @@ extern crate libspacetime_sys as ffi;
 // These fields tend to be private... I don't think we need to
 // have platform abstraction.
 //
-// Broken down time should go to MarsDuration
 #[derive(PartialEq, Eq, PartialOrd, Ord)]
 pub struct MarsTime(ffi::mars_time_t);
 
 impl MarsTime {
+    pub const UNIX_EPOCH: MarsTime = MarsTime(2948598360);
+
     pub fn now() -> MarsTime {
         let mars_time = unsafe { ffi::mars_time(std::ptr::null_mut()) };
         MarsTime(mars_time)
