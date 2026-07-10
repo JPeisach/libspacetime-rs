@@ -101,6 +101,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "libspacetime"
+version = "0.0.0"
+dependencies = [
+ "libspacetime-sys",
+]
+
+[[package]]
 name = "libspacetime-sys"
 version = "0.1.0"
 dependencies = [

@@ -1,9 +1,7 @@
 [package]
-name = "libspacetime-sys"
-version = "0.1.0"
-edition = "2024"
+name = "libspacetime"
 
-[build-dependencies]
-bindgen = "0.71.0"
+[workspace]
 
 [dependencies]
+libspacetime-sys = {path = "libspacetime-sys"}
